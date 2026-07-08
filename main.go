@@ -1,27 +1,17 @@
 package main
 
-import ( 
-	"fmt"
-	"net/http"
-
+import(
+	"github.com/labstack/echo/v4"
+	
 )
 
 func main() {
-	fmt.Println("this is a web server ")
+	e := echo.New()
 
-	http.HandleFunc("/",index)
+	e.GET("/hello", func(c echo.Context) error {
+		return c.String(200, "Hello, World!")
+	})
+	
 
-	http.ListenAndServe(":8000",nil)
+	e.Start(":8080")
 }
-
-
-func index(w http.ResponseWriter, r *http.Request) {
-
-w.Write([]byte("Hello World"))
-w.Write([]byte(" hello owrld"))
-
-}
-
-
-
-
