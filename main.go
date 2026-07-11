@@ -1,17 +1,15 @@
 package main
 
-import(
+import (
+	"echo-api/routes"
+
 	"github.com/labstack/echo/v4"
-	
 )
 
 func main() {
 	e := echo.New()
 
-	e.GET("/hello", func(c echo.Context) error {
-		return c.String(200, "Hello, World!")
-	})
-	
+	routes.Routes(e)
 
-	e.Start(":8080")
+	e.Logger.Fatal(e.Start(":8080"))
 }
