@@ -9,6 +9,7 @@ import (
 func main() {
 	e := echo.New()
 	db.DbConnect()
+	db.MigrateDB()
 
 	routes.Routes(e)
 
